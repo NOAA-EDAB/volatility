@@ -19,7 +19,7 @@ Relative Volatility Index
 \description{
 The relative volatility index is the ratio of the coefficient of variation of
 local variances (\eqn{CV_{\sigma ^2}}) to the theoretical baseline floor of a
-homoskedastic (constant variance) time series over window size (\eqn{k}).
+homoskedastic (constant variance) time series over window size \eqn{k}.
 }
 \section{Relative Volatility Index}{
 
