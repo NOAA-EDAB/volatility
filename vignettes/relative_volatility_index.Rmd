@@ -1,0 +1,62 @@
+---
+title: "Relative Volatility Index (RVI)"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{relative_volatility_index}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(volatility)
+```
+
+## Coefficient of Variation of Local Variances ($\text{CV}_{\sigma^2}$)
+
+$$\text{CV}_{\sigma^2} = \frac{\text{Std}(\hat{\sigma}_t^2)}{\text{Mean}(\hat{\sigma}_t^2)}$$
+
+* **Under Homoskedasticity:** The sample variances $\hat{\sigma}_t^2$ follow a scaled Chi-squared distribution with m - 1 degrees of freedom. The standard deviation of sample variances is purely a function of (non-overlapping) window size $m$: 
+
+$$\text{Std}(\hat{\sigma}_t^2) \approx \sigma^2 \sqrt{2/m} $$
+Dividing by the mean ($\sigma^2$) cancels out the baseline scale, yielding a small baseline noise value $\approx \sqrt{2/m}$.
+
+* **Under Heteroskedasticity:** Real variance changes drive $\text{Std}(\hat{\sigma}_t^2)$ up significantly higher than sample noise. $\text{CV}_{\sigma^2}$ grows monotonically with the variance of the true volatility process.
+
+## A relative index
+
+Under homoskedasticity, since the baseline floor is dependent on the window size alone, dividing by the baseline results in a value of 1:
+
+$$\frac{\text{CV}_{\sigma^2}}{\sqrt{2/m}}\approx 1 $$
+And under hetreoskedasticity, $\text{CV}_{\sigma^2}$ is larger than expected relative to a homoskedastic series and therefore the relative index exceeds 1.
+
+
+$$\frac{\text{CV}_{\sigma^2}}{\sqrt{2/m}} > 1 $$
+
+
+
+
+
+### Rolling windows 
+
+When using rolling windows, rather than non-overlapping windows the homoskedastic baseline noise level will be lower than $\sqrt{2 / m}$ because overlapping windows damp the variance of the variance sequence.
+
+When using a rolling window with a step size of 1, adjacent variance estimates share m−1
+data points. This shared data creates positive covariance between adjacent variance estimates, which acts as a moving-average smoother and compresses the total dispersion of the sequence. Consequently the baseline is lower.
+
+## In practice
+
+For time series with small n, it is not feasable to use non overlapping windows. To estimate the baseline, when using rolling windows, it is necessary to simulate bootstrap samples under the null hypothesis of homoskedasticity.
+
+The Relative volatility index (RVI):
+
+$$RVI = \frac{\text{CV}}{E(CV_{null})}$$
+is a measure of volatility compared to a homoskedastic time series (of similar length, n using a window of length m.)
+
+
