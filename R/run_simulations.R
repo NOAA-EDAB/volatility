@@ -10,7 +10,7 @@ run_simulations <- function(
   n,
   nsims,
   window_size,
-  sigma_vec,
+  sigma,
   lambda = FALSE,
   homo = TRUE,
   trend = c("none", "linear", "sinusoid", "both"),
@@ -18,23 +18,20 @@ run_simulations <- function(
 ) {
   detrend <- match.arg(detrend)
   trend <- match.arg(trend)
-  metrics <- array(NA, dim = c(nsims, length(sigma_vec), 2))
-  for (i in 1:length(sigma_vec)) {
-    for (isim in 1:nsims) {
-      sigma <- sigma_vec[i]
+  metrics <- array(NA, dim = c(nsims))
 
-      # Simulate data set
-      y <- simulate_data(n, sigma, lambda, homo, trend)
+  for (isim in 1:nsims) {
+    # Simulate data set
+    y <- simulate_data(n, sigma, lambda, homo, trend)
 
-      # Remove trend
-      # Handle non-stationary means based on selected method
-      detrended <- detrend_data(y, window_size, detrend)
+    # Remove trend
+    # Handle non-stationary means based on selected method
+    detrended <- detrend_data(y, window_size, detrend)
 
-      metrics[isim, i, ] <- volatility::compute_all_metrics(
-        detrended,
-        window_size = window_size
-      )
-    }
+    metrics[isim] <- volatility::metric_cv_var(
+      detrended,
+      window_size = window_size
+    )
   }
 
   return(metrics)

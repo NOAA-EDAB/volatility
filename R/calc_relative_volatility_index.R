@@ -20,25 +20,26 @@ calc_relative_volatility_index <- function(
   overlapping = TRUE
 ) {
   cv <- metric_cv_var(y, window_size, overlapping)
+  print(cv)
   asymptotic_baseline <- sqrt(2 / window_size)
   # Empirical baseline
   mets <- run_simulations(
     n = length(y),
     nsims = 1000,
     window_size = window_size,
-    sigma_vec = 1,
+    sigma = 1,
     lambda = FALSE,
     homo = TRUE,
     trend = "none",
     detrend = "none"
   )
-
+  print(mean(mets))
   rvi <- list()
   rvi$aymptotic <- cv / asymptotic_baseline
-  rvi$empirical <- cv / mean(mets[, 1, 1])
+  rvi$empirical <- cv / mean(mets)
   rvi$confidence95 <- c(
-    quantile(cv / mets[, 1, 1], .025),
-    quantile(cv / mets[, 1, 1], .975)
+    quantile(cv / mets, .025),
+    quantile(cv / mets, .975)
   )
 
   return(rvi)
