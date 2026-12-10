@@ -1,8 +1,8 @@
 ---
-title: "Relative Volatility Index (RVI)"
+title: "Null-Normalized Volatility Index (NNVI)"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Relative Volatility Index (RVI)}
+  %\VignetteIndexEntry{Null-Normalized Volatility Index (NNVI)}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -40,9 +40,6 @@ And under hetreoskedasticity, $\text{CV}_{\sigma^2}$ is larger than expected rel
 $$\frac{\text{CV}_{\sigma^2}}{\sqrt{2/m}} > 1 $$
 
 
-
-
-
 ### Rolling windows 
 
 When using rolling windows, rather than non-overlapping windows the homoskedastic baseline noise level will be lower than $\sqrt{2 / m}$ because overlapping windows damp the variance of the variance sequence.
@@ -54,9 +51,9 @@ data points. This shared data creates positive covariance between adjacent varia
 
 For time series with small n, it is not feasable to use non overlapping windows. To estimate the baseline, when using rolling windows, it is necessary to simulate bootstrap samples under the null hypothesis of homoskedasticity.
 
-The Relative volatility index (RVI):
+The Null-normalized volatility index (NNVI):
 
-$$RVI = \frac{\text{CV}}{E(CV_{null})}$$
+$$NNVI = \frac{\text{CV}}{E(CV_{null})}$$
 is a measure of volatility compared to a homoskedastic time series (of similar length, n using a window of length m.)
 
 ## Selecting a window size, m
