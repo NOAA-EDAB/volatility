@@ -2,7 +2,7 @@
 title: "Relative Volatility Index (RVI)"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{relative_volatility_index}
+  %\VignetteIndexEntry{Relative Volatility Index (RVI)}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -59,4 +59,22 @@ The Relative volatility index (RVI):
 $$RVI = \frac{\text{CV}}{E(CV_{null})}$$
 is a measure of volatility compared to a homoskedastic time series (of similar length, n using a window of length m.)
 
+## Selecting a window size, m
+
+This is a bias-variance trade off and requires balancing the reduction of noise against temporal resolution. 
+
+If m is too small: Larger noise in estimated time series of variances masking the underlying signal
+
+If m is too large: Over smoothing leading, blurring any changes in variance.
+
+For annual data, think of m in terms of cycles. For example,
+
+* m = 10 - captures decadal shifts
+* m = 20 - captures generational shifts?
+
+The number of data points, n, in the time series also plays a factor in this choice since for n = 30, and m = 10 results in a time series of n - m + 1 of local variances estimates.
+
+As n decreases, there is a more pronounced "data loss" sine the number of local variance estimates, k = n - m + 1 resulting in few data points in which to make inferences. In addition small window sizes, which will be inevitable, will result in larger noise more representative of sampling rather than structural volatility.
+
+As a rule of thumb, aim for about m = 5-7 years or $\sqrt(n)$ and try to keep k ~ 20 data points
 
