@@ -6,3 +6,9 @@
 ^docs$
 ^pkgdown$
 ^\.github$
+
+# files/folders
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+air.toml
+other
