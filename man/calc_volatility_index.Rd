@@ -16,7 +16,7 @@ calc_volatility_index(y, window_size = 20, overlapping = TRUE)
 \value{
 list
 \item{asymptotic}{Asymptotic Volatility Index - Based on theory of non overlapping windows}
-\item{empirical}Empirical Volatility Index (NNVI) - Based on estimated empirical baseline due to overlapping windows}
+\item{empirical}{Empirical Volatility Index (NNVI) - Based on estimated empirical baseline due to overlapping windows}
 \item{confidence95}{2.5th and 97.5th percentiles for the empirical index}
 }
 \description{

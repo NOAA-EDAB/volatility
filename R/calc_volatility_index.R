@@ -9,7 +9,7 @@
 #'
 #' @return list
 #' \item{asymptotic}{Asymptotic Volatility Index - Based on theory of non overlapping windows}
-#' \item{empirical}Empirical Volatility Index (NNVI) - Based on estimated empirical baseline due to overlapping windows}
+#' \item{empirical}{Empirical Volatility Index (NNVI) - Based on estimated empirical baseline due to overlapping windows}
 #' \item{confidence95}{2.5th and 97.5th percentiles for the empirical index}
 #'
 #' @section Volatility Index:
