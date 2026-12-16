@@ -21,7 +21,10 @@ source("R/sim_notrend_h0.R")
 
 ## Under homoskedasticity
 
-### Case 1: IID. $X_t \tilda N(0, \sigma^2)$
+### Case 1: IID. $X_t \sim N(0, \sigma^2)$
+
+
+
 
 Simulate `N` time series of length `n`, calculate the empirical baseline and investigate the distribution of the index and the distribution of the baseline estimate
 
