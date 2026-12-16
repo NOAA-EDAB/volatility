@@ -1,7 +1,7 @@
 # Simulation study to determine how well the metric would behave for short
 # time series lengths
 
-sim_trend_h0_scenarios <- function() {
+sim_notrend_h0_scenarios <- function() {
   nsims <- 1000
   sigma <- 1
   n_vec <- c(30, 40, 50, 60, 80, 100, 200, 500)

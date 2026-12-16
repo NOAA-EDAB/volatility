@@ -16,7 +16,7 @@ knitr::opts_chunk$set(
 
 ```{r setup}
 library(volatility)
-source(here::here("data-raw/sim.r"))
+source("R/sim_notrend_h0.R")
 ```
 
 ## Under homoskedasticity
@@ -26,7 +26,7 @@ source(here::here("data-raw/sim.r"))
 Simulate `N` time series of length `n`, calculate the empirical baseline and investigate the distribution of the index and the distribution of the baseline estimate
 
 ```{r sim, eval =TRUE, echo = TRUE}
-data <- sim_scenarios()
+data <- sim_notrend_h0_scenarios()
 ```
 
 We can look at the results in a couple of ways, from the perspective of the baseline estimate, or from the perspective of index estimate. The baseline estimate influences the index; Smaller values of the lower bound will lead to more skewed distributions of the index.
