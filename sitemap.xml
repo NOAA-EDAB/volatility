@@ -1,0 +1,22 @@
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>https://noaa-edab.github.io/volatility/404.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/CODE_OF_CONDUCT.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/CONTRIBUTING.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/LICENSE-text.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/articles/index.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/articles/null-normalized_volatility_index.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/articles/simulation_study.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/authors.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/index.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/calc_empirical_baseline.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/calc_volatility_index.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/compute_all_metrics.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/create_results_table.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/get_local_variances.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/index.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/metric_cv_var.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/metric_iqr_log_var.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/run_simulations.html</loc></url>
+<url><loc>https://noaa-edab.github.io/volatility/reference/simulate_data.html</loc></url>
+</urlset>
+
