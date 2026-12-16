@@ -44,12 +44,11 @@ $$\frac{\text{CV}_{\sigma^2}}{\sqrt{2/m}} > 1 $$
 
 When using rolling windows, rather than non-overlapping windows the homoskedastic baseline noise level will be lower than $\sqrt{2 / m}$ because overlapping windows damp the variance of the variance sequence.
 
-When using a rolling window with a step size of 1, adjacent variance estimates share m−1
-data points. This shared data creates positive covariance between adjacent variance estimates, which acts as a moving-average smoother and compresses the total dispersion of the sequence. Consequently the baseline is lower.
+When using a rolling window with a step size of 1, adjacent variance estimates share m−1 data points. This shared data creates positive covariance between adjacent variance estimates, which acts as a moving-average smoother and compresses the total dispersion of the sequence. Consequently the baseline is lower.
 
 ## In practice
 
-For time series with small n, it is not feasable to use non overlapping windows. To estimate the baseline, when using rolling windows, it is necessary to simulate bootstrap samples under the null hypothesis of homoskedasticity.
+For time series with small n, it is not feasable to use non overlapping windows. To estimate the baseline, when using rolling windows, it is necessary to estimate the baseline empirically using a Monte Carlo simulation under the null hypothesis of homoskedasticity.
 
 The Null-normalized volatility index (NNVI):
 
