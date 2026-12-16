@@ -1,6 +1,7 @@
 url: https://noaa-edab.github.io/volatility/
 template:
   bootstrap: 5
+  math-rendering: katex
 
 
 pkgdown:
