@@ -5,48 +5,41 @@
 library(volatility)
 ```
 
-## Coefficient of Variation of Local Variances ($`\text{CV}_{\sigma^2}`$)
+## Coefficient of Variation of Local Variances (\text{CV}\_{\sigma^2})
 
-``` math
-\text{CV}_{\sigma^2} = \frac{\text{Std}(\hat{\sigma}_t^2)}{\text{Mean}(\hat{\sigma}_t^2)}
-```
+\text{CV}\_{\sigma^2} =
+\frac{\text{Std}(\hat{\sigma}\_t^2)}{\text{Mean}(\hat{\sigma}\_t^2)}
 
-- **Under Homoskedasticity:** The sample variances $`\hat{\sigma}_t^2`$
+- **Under Homoskedasticity:** The sample variances \hat{\sigma}\_t^2
   follow a scaled Chi-squared distribution with m - 1 degrees of
   freedom. The standard deviation of sample variances is purely a
-  function of (non-overlapping) window size $`m`$:
+  function of (non-overlapping) window size m:
 
-``` math
-\text{Std}(\hat{\sigma}_t^2) \approx \sigma^2 \sqrt{2/m} 
-```
-Dividing by the mean ($`\sigma^2`$) cancels out the baseline scale,
-yielding a small baseline noise value $`\approx \sqrt{2/m}`$.
+\text{Std}(\hat{\sigma}\_t^2) \approx \sigma^2 \sqrt{2/m} Dividing by
+the mean (\sigma^2) cancels out the baseline scale, yielding a small
+baseline noise value \approx \sqrt{2/m}.
 
 - **Under Heteroskedasticity:** Real variance changes drive
-  $`\text{Std}(\hat{\sigma}_t^2)`$ up significantly higher than sample
-  noise. $`\text{CV}_{\sigma^2}`$ grows monotonically with the variance
-  of the true volatility process.
+  \text{Std}(\hat{\sigma}\_t^2) up significantly higher than sample
+  noise. \text{CV}\_{\sigma^2} grows monotonically with the variance of
+  the true volatility process.
 
 ## A relative index
 
 Under homoskedasticity, since the baseline floor is dependent on the
 window size alone, dividing by the baseline results in a value of 1:
 
-``` math
-\frac{\text{CV}_{\sigma^2}}{\sqrt{2/m}}\approx 1 
-```
-And under hetreoskedasticity, $`\text{CV}_{\sigma^2}`$ is larger than
-expected relative to a homoskedastic series and therefore the relative
-index exceeds 1.
+\frac{\text{CV}\_{\sigma^2}}{\sqrt{2/m}}\approx 1 And under
+hetreoskedasticity, \text{CV}\_{\sigma^2} is larger than expected
+relative to a homoskedastic series and therefore the relative index
+exceeds 1.
 
-``` math
-\frac{\text{CV}_{\sigma^2}}{\sqrt{2/m}} > 1 
-```
+\frac{\text{CV}\_{\sigma^2}}{\sqrt{2/m}} \> 1
 
 ### Rolling windows
 
 When using rolling windows, rather than non-overlapping windows the
-homoskedastic baseline noise level will be lower than $`\sqrt{2 / m}`$
+homoskedastic baseline noise level will be lower than \sqrt{2 / m}
 because overlapping windows damp the variance of the variance sequence.
 
 When using a rolling window with a step size of 1, adjacent variance
@@ -64,11 +57,9 @@ simulation under the null hypothesis of homoskedasticity.
 
 The Null-normalized volatility index (NNVI):
 
-``` math
-NNVI = \frac{\text{CV}}{E(CV_{null})}
-```
-is a measure of volatility compared to a homoskedastic time series (of
-similar length, n using a window of length m.)
+NNVI = \frac{\text{CV}}{E(CV\_{null})} is a measure of volatility
+compared to a homoskedastic time series (of similar length, n using a
+window of length m.)
 
 ## Selecting a window size, m
 
@@ -96,5 +87,5 @@ in which to make inferences. In addition small window sizes, which will
 be inevitable, will result in larger noise more representative of
 sampling rather than structural volatility.
 
-As a rule of thumb, aim for about m = 5-7 years or $`\sqrt(n)`$ and try
-to keep k ~ 20 data points
+As a rule of thumb, aim for about m = 5-7 years or \sqrt(n) and try to
+keep k ~ 20 data points
