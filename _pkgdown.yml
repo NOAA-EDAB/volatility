@@ -1,6 +1,7 @@
-url: ~
+url: https://noaa-edab.github.io/volatility/
 template:
   bootstrap: 5
+
 
 pkgdown:
   as_is: true
