@@ -47,11 +47,11 @@ From the first figure we can see clearly that the longer the time series, n, the
 
 The intervals shown are the upper 2.5th and 97.5th percentiles for the distribution of the volatility index based on 500 simulated time series of length `n`. Again Both figures plot the same data, but oriented differently
 
-```{r index1, eval=TRUE, echo=FALSE, fig.cap="a"}
+```{r index1, eval=TRUE, echo=FALSE, fig.cap="Volatility index by time series length"}
 plot_scenarios(data, type = "index", by = "n")
 ```
 
-```{r index2, eval=TRUE, echo=FALSE, fig.cap="b"}
+```{r index2, eval=TRUE, echo=FALSE, fig.cap="Volatility index by window size"}
 plot_scenarios(data, type = "index", by = "m")
 ```
 Figure 3 shows how skewness increases as window size, m, increases. The extent of the skewness is a function of n and m. Even with time series of moderate length there is some skewness. In Figure 4 we see this more clearly; As n increases the distribution of the  volatility index tightens around the expected value of 1
